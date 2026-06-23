@@ -28,23 +28,55 @@
 
   .savenote{font-size:11.5px;color:var(--soft);font-family:'Space Mono',monospace;margin-bottom:16px;line-height:1.7}
 
+  /* 直接追加バー（モーダル不要） */
+  .quickadd{display:flex;gap:8px;flex-wrap:wrap;align-items:center;border:1.5px solid var(--ink);background:#fff;padding:10px 12px;margin-bottom:16px}
+  .quickadd .qlab{font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.1em;color:#C8901A;text-transform:uppercase;width:100%}
+  .quickadd input,.quickadd select{font-family:inherit;font-size:14px;border:1.5px solid var(--line);background:#fff;padding:9px 11px;color:var(--ink)}
+  .quickadd input:focus,.quickadd select:focus{outline:none;border-color:var(--ink)}
+  .quickadd .qa_name{flex:1;min-width:180px}
+  .quickadd .qa_email{flex:1;min-width:160px}
+
+  /* フィルター：営業済み/未営業 */
+  .bizfilter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .bchip{font-weight:900;font-size:14px;border:1.5px solid var(--ink);background:#fff;padding:9px 16px;cursor:pointer;display:inline-flex;align-items:center;gap:9px;user-select:none}
+  .bchip .ct{font-family:'Space Grotesk';font-weight:700;font-size:13px;background:var(--ink);color:#fff;padding:1px 9px;min-width:26px;text-align:center}
+  .bchip.on{background:var(--gold)} .bchip.on .ct{background:var(--ink);color:var(--gold)}
+  .bchip.todo.on{background:#fff;border-color:var(--gold);box-shadow:inset 0 0 0 2px var(--gold)}
+  .bchip.done.on{background:var(--green);color:#fff;border-color:var(--green)} .bchip.done.on .ct{background:#fff;color:var(--green)}
+
+  /* 県フィルター */
   .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-  .fchip{font-weight:700;font-size:13px;border:1.5px solid var(--ink);background:#fff;padding:8px 13px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;user-select:none}
-  .fchip .ct{font-family:'Space Grotesk';font-weight:700;font-size:13px;background:var(--ink);color:#fff;padding:1px 8px;min-width:24px;text-align:center}
-  .fchip.on{background:var(--gold)} .fchip.on .ct{background:var(--ink);color:var(--gold)}
+  .fchip{font-weight:700;font-size:13px;border:1.5px solid var(--line);background:#fff;padding:7px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;user-select:none}
+  .fchip .ct{font-family:'Space Grotesk';font-weight:700;font-size:12px;color:var(--soft)}
+  .fchip.on{background:var(--ink);color:#fff;border-color:var(--ink)} .fchip.on .ct{color:var(--gold)}
 
   .toolbar2{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
   .search{flex:1;min-width:200px;font-family:inherit;font-size:14px;border:1.5px solid var(--line);background:#fff;padding:10px 12px;color:var(--ink)}
   .search:focus{outline:none;border-color:var(--ink)}
   .sel{font-family:inherit;font-size:13px;border:1.5px solid var(--line);background:#fff;padding:10px 12px;color:var(--ink)}
 
+  /* 県グループ見出し */
+  .grp{margin-bottom:26px}
+  .grp-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1.5px solid var(--ink);padding-bottom:8px;margin-bottom:12px}
+  .grp-name{font-weight:900;font-size:18px;display:flex;align-items:center;gap:9px}
+  .grp-name::before{content:"";width:11px;height:18px;background:var(--gold);display:inline-block}
+  .grp-stat{font-family:'Space Mono',monospace;font-size:12px;font-weight:700;color:var(--soft)}
+  .grp-stat b{color:var(--green)}
+  .grp-bar{flex:1;min-width:120px;height:8px;background:#e3ddd1;border:1.5px solid var(--ink);max-width:240px}
+  .grp-bar i{display:block;height:100%;background:var(--green)}
+
   .list{display:grid;gap:12px}
   .empty{border:1.5px dashed var(--ink);background:#fff;padding:40px 24px;text-align:center;color:var(--soft)}
   .card{border:1.5px solid var(--ink);background:#fff;border-left-width:6px;padding:16px 18px;display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:start}
+  .card.todo{background:#fff} .card.done{background:#f7fbf8}
   .card .main{min-width:0}
   .ctop{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
   .cname{font-weight:900;font-size:17px}
   .carea{font-size:12px;color:var(--soft)}
+  /* 営業済み/未営業 ラベル（ひと目でわかる） */
+  .biztag{font-size:12px;font-weight:900;padding:3px 11px;border:1.5px solid var(--ink);white-space:nowrap}
+  .biztag.todo{background:#fff;color:var(--soft)}
+  .biztag.done{background:var(--green);color:#fff;border-color:var(--green)}
   .badge{font-size:11px;font-weight:900;padding:3px 10px;border:1.5px solid var(--ink);white-space:nowrap}
   .cmeta{font-size:12.5px;color:var(--soft);margin-top:6px;line-height:1.7}
   .cmeta b{color:var(--ink)}
@@ -56,14 +88,19 @@
   .cnext .dt.warn{background:var(--red);color:#fff;border-color:var(--red)}
   .cnext .dt.today{background:var(--gold)}
   .cmemo{font-size:12.5px;color:var(--soft);margin-top:8px;line-height:1.7;white-space:pre-wrap}
-  .cact{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+  .cact{display:flex;flex-direction:column;gap:6px;align-items:stretch;min-width:148px}
+  .cact .row{display:flex;gap:6px}
+  .cact .row .btn{flex:1}
+  .selstatus{font-family:inherit;font-size:12px;border:1.5px solid var(--line);background:#fff;padding:6px 8px;color:var(--ink);width:100%}
 
-  .card[data-s="未接触"]{border-left-color:var(--gray)} .badge[data-s="未接触"]{background:#fff;color:var(--soft)}
-  .card[data-s="アプローチ中"]{border-left-color:var(--gold)} .badge[data-s="アプローチ中"]{background:var(--gold);color:var(--ink)}
-  .card[data-s="商談中"]{border-left-color:var(--ink)} .badge[data-s="商談中"]{background:var(--ink);color:#fff}
-  .card[data-s="受注"]{border-left-color:var(--green)} .badge[data-s="受注"]{background:var(--green);color:#fff;border-color:var(--green)}
-  .card[data-s="失注"]{border-left-color:var(--red)} .badge[data-s="失注"]{background:#fff;color:var(--red);border-color:var(--red)}
-  .card[data-s="保留"]{border-left-color:#c8a96a} .badge[data-s="保留"]{background:#F0E2C4;color:#7a5a14}
+  .card.todo{border-left-color:var(--gray)}
+  .card.done{border-left-color:var(--green)}
+  .badge[data-s="未接触"]{background:#fff;color:var(--soft)}
+  .badge[data-s="アプローチ中"]{background:var(--gold);color:var(--ink)}
+  .badge[data-s="商談中"]{background:var(--ink);color:#fff}
+  .badge[data-s="受注"]{background:var(--green);color:#fff;border-color:var(--green)}
+  .badge[data-s="失注"]{background:#fff;color:var(--red);border-color:var(--red)}
+  .badge[data-s="保留"]{background:#F0E2C4;color:#7a5a14}
 
   .mask{position:fixed;inset:0;background:rgba(24,40,64,.45);display:none;align-items:flex-start;justify-content:center;padding:30px 16px;overflow:auto;z-index:50}
   .mask.on{display:flex}
@@ -80,7 +117,7 @@
 
   @media(max-width:560px){
     .card{grid-template-columns:1fr}
-    .cact{flex-direction:row;align-items:center;flex-wrap:wrap}
+    .cact{flex-direction:column;align-items:stretch}
     .grid2{grid-template-columns:1fr}
   }
 </style>
@@ -91,7 +128,7 @@
   <div class="head">
     <div><div class="eyebrow">Sales Board</div><h1>営業管理ボード</h1></div>
     <div class="tools">
-      <button class="btn pri" type="button" onclick="openModal()">＋ 会社を追加</button>
+      <button class="btn pri" type="button" onclick="openModal()">＋ 詳細を入力して追加</button>
       <button class="btn sm ghost" type="button" onclick="openTmpl()">メール文面</button>
       <button class="btn sm ghost" type="button" onclick="exportJSON()">バックアップ</button>
       <button class="btn sm ghost" type="button" onclick="document.getElementById('importer').click()">復元</button>
@@ -100,19 +137,48 @@
     </div>
   </div>
 
-  <p class="savenote">※ データはこの端末のブラウザに自動保存。<strong>「バックアップ」でJSON保存</strong>を習慣に。／初期搭載の中国地方リストは<strong>会社名・所在地のみ確認済み</strong>です。<strong>URL・メール・SNSは各社公式サイトで確認し「編集」から追記</strong>してください（推測値は入れていません）。営業メール送信前は必ず内容をご確認ください。</p>
+  <p class="savenote">※ データはこの端末のブラウザに自動保存。<strong>「バックアップ」でJSON保存</strong>を習慣に。／広島県の各社は<strong>公式サイト・メール・SNS・設立日を反映済み</strong>（出典：ひろしまの家ほか公式サイト）。営業メール送信前は必ず内容をご確認ください。一条工務店広島の公開メールは採用窓口のみのため、営業送付は控えてください。</p>
 
+  <!-- モーダルを開かずに直接登録 -->
+  <div class="quickadd">
+    <span class="qlab">ここに入力するだけで登録（モーダル不要）</span>
+    <input class="qa_name" id="qa_name" type="text" placeholder="会社名（必須）" onkeydown="if(event.key==='Enter')quickAdd()">
+    <select id="qa_pref">
+      <option value="広島県">広島県</option>
+      <option value="岡山県">岡山県</option>
+      <option value="山口県">山口県</option>
+      <option value="島根県">島根県</option>
+      <option value="鳥取県">鳥取県</option>
+      <option value="その他">その他</option>
+    </select>
+    <input class="qa_email" id="qa_email" type="email" placeholder="メール（任意・Gmail営業に使用）" onkeydown="if(event.key==='Enter')quickAdd()">
+    <button class="btn pri" type="button" onclick="quickAdd()">＋ 追加</button>
+  </div>
+
+  <!-- 営業した／してない をワンクリックで -->
+  <div class="bizfilter" id="bizfilter"></div>
+  <!-- 都道府県フィルター -->
   <div class="filters" id="filters"></div>
+
   <div class="toolbar2">
     <input class="search" id="search" type="text" placeholder="会社名・エリア・メモで検索…" oninput="render()">
+    <select class="sel" id="statusFilter" onchange="render()">
+      <option value="all">すべてのステータス</option>
+      <option value="未接触">未接触</option>
+      <option value="アプローチ中">アプローチ中</option>
+      <option value="商談中">商談中</option>
+      <option value="受注">受注</option>
+      <option value="失注">失注</option>
+      <option value="保留">保留</option>
+    </select>
     <select class="sel" id="sort" onchange="render()">
       <option value="next">次回予定日が近い順</option>
       <option value="updated">最近更新した順</option>
       <option value="name">会社名（あいうえお順）</option>
-      <option value="area">エリア順</option>
+      <option value="status">ステータス順</option>
     </select>
   </div>
-  <div class="list" id="list"></div>
+  <div id="board"></div>
 </div>
 
 <!-- 追加・編集モーダル -->
@@ -123,12 +189,13 @@
       <input type="hidden" id="m_id">
       <div class="field"><label>会社名 <span class="req">*</span></label><input class="search" id="m_name" type="text" placeholder="例）株式会社○○ホーム"></div>
       <div class="grid2">
-        <div class="field"><label>エリア</label><input class="search" id="m_area" type="text" placeholder="例）広島県福山市"></div>
+        <div class="field"><label>都道府県</label><select class="sel" id="m_pref" style="width:100%"><option>広島県</option><option>岡山県</option><option>山口県</option><option>島根県</option><option>鳥取県</option><option>その他</option></select></div>
+        <div class="field"><label>エリア（市区など）</label><input class="search" id="m_area" type="text" placeholder="例）広島市西区"></div>
         <div class="field"><label>ステータス</label><select class="sel" id="m_status" style="width:100%"><option>未接触</option><option>アプローチ中</option><option>商談中</option><option>受注</option><option>失注</option><option>保留</option></select></div>
         <div class="field"><label>会社設立日</label><input class="search" id="m_founded" type="text" placeholder="例）1982年 / 2005-04 など"></div>
         <div class="field"><label>会社のURL</label><input class="search" id="m_website" type="url" placeholder="https://…"></div>
         <div class="field"><label>メールアドレス <span class="ph">（Gmail営業に使用）</span></label><input class="search" id="m_email" type="email" placeholder="info@example.co.jp"></div>
-        <div class="field"><label>SNS</label><input class="search" id="m_sns" type="text" placeholder="InstagramのURL など"></div>
+        <div class="field"><label>SNS</label><input class="search" id="m_sns" type="text" placeholder="InstagramのURL／媒体名 など"></div>
         <div class="field"><label>ご担当者</label><input class="search" id="m_person" type="text" placeholder="例）山田様"></div>
         <div class="field"><label>電話など連絡先</label><input class="search" id="m_contact" type="text"></div>
         <div class="field"><label>次のアクション</label><input class="search" id="m_action" type="text" placeholder="例）見積り送付・架電フォロー"></div>
@@ -162,9 +229,13 @@
 
 <script>
 (function(){
-  var KEY='mbk_sales_v1', TKEY='mbk_sales_tmpl_v1', SEEDKEY='mbk_sales_seeded_v2';
+  var KEY='mbk_sales_v1', TKEY='mbk_sales_tmpl_v1', SEEDVKEY='mbk_sales_seedv';
+  var SEED_VERSION=3;
   var STATUSES=['未接触','アプローチ中','商談中','受注','失注','保留'];
-  var data=[], mem=null, memT=null, activeFilter='all';
+  var PREF_ORDER=['広島県','岡山県','山口県','島根県','鳥取県','その他'];
+  var data=[], mem=null, memT=null, memSeedV=0;
+  var activeBiz='all';   // all | todo(未営業) | done(営業済み)
+  var activePref='all';
 
   var DEFAULT_TMPL={
     from:'見積もりバンク（飴本 将士）',
@@ -172,51 +243,117 @@
     body:'{会社名}\n{担当者}\n\nはじめてご連絡を差し上げます。{自社名}と申します。\n\n住宅会社さま専門に、撮影なし・最短3日納品のAI動画制作を行っております。\n会社案内・施工例・見学会告知・完成シミュレーションなどを、他社と差がつく一本に仕上げます。\n\n・撮影／出演ゼロ、素材を送るだけ\n・最短3日で納品\n・1本5万円〜（動画の長さで明朗会計）\n\nご興味をお持ちいただけましたら、実績動画をお送りいたします。\nお手すきの際にご返信いただけますと幸いです。\n\n―――――――――――\n{自社名}\n（電話・メール・住所などの差出人情報をご記入ください）\n配信停止をご希望の場合は、その旨ご返信ください。'
   };
 
-  // 中国地方 住宅会社リスト（会社名・所在地は住宅情報サイト各社で確認。URL/メール/SNSは未確認のため空欄）
-  var SEED_RAW=[
-    ['マリモハウス','広島県広島市西区','',''],
-    ['創建ホーム','広島県','',''],
-    ['日興ホーム','広島県東広島市','',''],
-    ['西本ハウス','広島県','',''],
-    ['ジューケン','広島県広島市中区','',''],
-    ['山尾工務','広島県広島市西区','',''],
-    ['進和建工（インターデコハウス）','広島県','',''],
-    ['ライフデザイン・カバヤ','広島県・岡山県（大手）','',''],
-    ['ひのき住宅','岡山県','',''],
-    ['和建設','岡山県','',''],
-    ['ヘルシーホーム','岡山県','',''],
-    ['マツミ住宅','岡山県','',''],
-    ['タカ建築','岡山県','',''],
-    ['コムハウジング','岡山県','',''],
-    ['ベル・ホーム','岡山県','',''],
-    ['タナカホームズ','山口県','',''],
-    ['忠建','山口県山口市','',''],
-    ['松原建築','山口県','',''],
-    ['平戸建設','山口県','','創業96年の老舗工務店（家づくり学校より）'],
-    ['原工務店','山口県','',''],
-    ['ヒロノハウジング','山口県','',''],
-    ['さくらホーム','山口県','',''],
-    ['朝日住宅','山口県','',''],
-    ['中央建設','島根県出雲市','',''],
-    ['井原建設','島根県松江市','',''],
-    ['大国建築','島根県出雲市','',''],
-    ['大倉ホーム','島根県出雲市','',''],
-    ['トップライト','島根県浜田市','',''],
-    ['西日本ホーム','島根県松江市','',''],
-    ['ひらぎの','島根県松江市','',''],
-    ['みやけ工務店','鳥取県鳥取市','1982年','注文住宅ブランド「ハピネスホーム」'],
-    ['山本工務店','鳥取県鳥取市用瀬町','明治24年（1891年）','三代続く老舗・自然素材'],
-    ['興洋工務店','鳥取県','1965年','地域密着・ZEH対応'],
-    ['アート建工','鳥取県米子市','',''],
-    ['島津組','鳥取県','',''],
-    ['千種建築','鳥取県米子市','',''],
-    ['藤原建築工務店','鳥取県伯耆町','','']
+  // ===== 会社マスター（都道府県別／公式サイト等で確認した会社情報） =====
+  // 広島県は添付資料（ひろしまの家ほか）を反映。空欄は未確認。
+  var SEED=[
+    // ---- 広島県 ----
+    {name:'株式会社日興ホーム',pref:'広島県',area:'広島県東広島市',founded:'1971年8月20日',email:'info@nikko-home.com',website:'http://www.nikko-home.com/',sns:'Instagram / Facebook / YouTube / LINE / TikTok'},
+    {name:'株式会社ラーバン',pref:'広島県',area:'広島県',founded:'1995年',email:'info@rurban-design.jp',website:'http://rurban-design.jp/',sns:'Instagram / Facebook / YouTube'},
+    {name:'AITOHUS（アイトフース株式会社）',pref:'広島県',area:'広島県',founded:'1995年4月',email:'info@aitohus.com',website:'https://aitohus.com/',sns:'Instagram / YouTube / LINE'},
+    {name:'山根木材ホーム株式会社',pref:'広島県',area:'広島県',founded:'2014年2月',email:'y-home@yamane-m.co.jp',website:'https://www.yamane-m.co.jp/home/custom/',sns:'Instagram / Facebook / YouTube'},
+    {name:'株式会社A&C',pref:'広島県',area:'広島県',founded:'1961年8月',email:'ac@ac-homes.jp',website:'http://www.ac-homes.jp/',sns:'Instagram / Facebook / YouTube'},
+    {name:'株式会社大喜',pref:'広島県',area:'広島県',founded:'1970年10月',email:'info@daiki1970.co.jp',website:'http://daiki1970.co.jp/',sns:'Facebook'},
+    {name:'しおた工務店（有限会社塩田工務店）',pref:'広島県',area:'広島県',founded:'1995年4月',email:'siota@siota.jp',website:'https://siota.jp/',sns:'Instagram / Facebook / YouTube / LINE'},
+    {name:'アイレストホーム株式会社',pref:'広島県',area:'広島県',founded:'1990年7月10日',email:'info@irest.jp',website:'http://www.irest.jp',sns:'Instagram / YouTube / TikTok'},
+    {name:'ひろでんの住まい（広電建設株式会社）',pref:'広島県',area:'広島県',founded:'1971年4月',email:'',website:'https://www.hiroden-house.com/',sns:'Instagram / Facebook / YouTube'},
+    {name:'木暮らし工房サンハウス',pref:'広島県',area:'広島県',founded:'2016年4月5日',email:'kigurashi@sanhouse.jp',website:'https://sanhouse.jp/',sns:'Instagram'},
+    {name:'株式会社ジューケン',pref:'広島県',area:'広島県広島市中区',founded:'1970年6月',email:'juken@hiroshima-juken.co.jp',website:'https://hiroshima-juken.co.jp/',sns:'Instagram / YouTube'},
+    {name:'株式会社トータテハウジング',pref:'広島県',area:'広島県',founded:'1975年4月26日',email:'',website:'https://housing.totate.co.jp/',sns:'Instagram / YouTube'},
+    {name:'住むトコ（株式会社広島エナジーホーム）',pref:'広島県',area:'広島県',founded:'2015年9月11日',email:'info@sumutoko.co.jp',website:'http://www.sumutoko.co.jp/',sns:''},
+    {name:'佐々木順建設株式会社',pref:'広島県',area:'広島県',founded:'1964年7月29日',email:'sumai@yumeshokunin.com',website:'http://www.sjk.cc/',sns:''},
+    {name:'クレバリーホーム東広島店（ハウジング・スタッフ株式会社）',pref:'広島県',area:'広島県東広島市',founded:'2011年1月21日',email:'higashihiroshima@housing-staff.co.jp',website:'https://housing-staff.co.jp/cleverlyhome/',sns:'Instagram / Facebook / YouTube / LINE'},
+    {name:'アイデザインホーム株式会社',pref:'広島県',area:'広島県',founded:'2010年',email:'info@ai-design-home.co.jp',website:'https://www.ai-design-home.co.jp/',sns:''},
+    {name:'創建ホーム株式会社',pref:'広島県',area:'広島県',founded:'1987年2月2日',email:'kanri@sokengroup.jp',website:'https://www.soken-home.jp/',sns:''},
+    {name:'株式会社マリモハウス',pref:'広島県',area:'広島県広島市西区',founded:'2015年5月',email:'',website:'https://marimohouse.co.jp/',sns:''},
+    {name:'オールハウス株式会社',pref:'広島県',area:'広島県',founded:'1976年7月1日',email:'kenchiku@allhouse.co.jp',website:'https://house.allhouse.co.jp/',sns:''},
+    {name:'株式会社岡田工務店',pref:'広島県',area:'広島県広島市',founded:'創業1924年',email:'kkokada@kkokada.com',website:'http://www.okadakomuten.com/',sns:''},
+    {name:'木住販売株式会社',pref:'広島県',area:'広島県',founded:'1986年4月',email:'',website:'https://www.mokuju.co.jp/',sns:''},
+    {name:'公宝建設株式会社（SIMPLE NOTE 広島安佐南スタジオ）',pref:'広島県',area:'広島県広島市安佐南区',founded:'',email:'',website:'',sns:''},
+    {name:'有限会社山尾工務店',pref:'広島県',area:'広島県広島市西区',founded:'',email:'',website:'',sns:''},
+    {name:'株式会社建築工社',pref:'広島県',area:'広島県',founded:'',email:'',website:'',sns:''},
+    {name:'株式会社木の家',pref:'広島県',area:'広島県',founded:'',email:'',website:'',sns:''},
+    {name:'豊北木材工業株式会社',pref:'広島県',area:'広島県',founded:'',email:'',website:'',sns:''},
+    {name:'株式会社エコデザイン工房',pref:'広島県',area:'広島県',founded:'',email:'',website:'',sns:''},
+    {name:'永本建設株式会社',pref:'広島県',area:'広島県',founded:'',email:'',website:'',sns:''},
+    {name:'株式会社竹野内建設',pref:'広島県',area:'広島県',founded:'',email:'',website:'',sns:''},
+    {name:'株式会社フリート',pref:'広島県',area:'広島県',founded:'',email:'',website:'',sns:''},
+    {name:'ホルツバウハウス（株式会社住宅デザイン研究所）',pref:'広島県',area:'広島県',founded:'',email:'',website:'',sns:''},
+    {name:'Reno×Reno（リノリノ）',pref:'広島県',area:'広島県',founded:'',email:'',website:'',sns:''},
+    {name:'株式会社古川',pref:'広島県',area:'広島県',founded:'',email:'',website:'',sns:''},
+    {name:'坂本建設工業株式会社',pref:'広島県',area:'広島県',founded:'',email:'',website:'',sns:''},
+    {name:'藤原社寺建築',pref:'広島県',area:'広島県',founded:'',email:'',website:'',sns:''},
+    {name:'橋本建設株式会社',pref:'広島県',area:'広島県',founded:'',email:'',website:'',sns:''},
+    {name:'有限会社勝栄工務店',pref:'広島県',area:'広島県',founded:'',email:'',website:'',sns:''},
+    {name:'IKEHOUSE（株式会社池芳工務店）',pref:'広島県',area:'広島県',founded:'',email:'',website:'',sns:''},
+    {name:'住まいる工房',pref:'広島県',area:'広島県',founded:'',email:'',website:'',sns:''},
+    {name:'株式会社大之木ダイモ',pref:'広島県',area:'広島県',founded:'',email:'',website:'',sns:''},
+    {name:'エムズホーム（マスダランドビル株式会社）',pref:'広島県',area:'広島県',founded:'',email:'',website:'',sns:''},
+    {name:'株式会社イワキ',pref:'広島県',area:'広島県',founded:'',email:'',website:'',sns:''},
+    {name:'高橋工務店株式会社',pref:'広島県',area:'広島県',founded:'',email:'',website:'',sns:''},
+    {name:'株式会社エヌテック',pref:'広島県',area:'広島県',founded:'',email:'',website:'',sns:''},
+    {name:'株式会社豊昇',pref:'広島県',area:'広島県',founded:'',email:'',website:'',sns:''},
+    {name:'松川建設株式会社',pref:'広島県',area:'広島県',founded:'',email:'',website:'',sns:''},
+    {name:'株式会社一条工務店広島',pref:'広島県',area:'広島県',founded:'',email:'',website:'',sns:'',memo:'※公開メールは採用窓口のみ（saiyou@ichijo-h.co.jp）。営業送付は不可。'},
+    {name:'西本ハウス',pref:'広島県',area:'広島県',founded:'',email:'',website:'',sns:''},
+    {name:'進和建工（インターデコハウス）',pref:'広島県',area:'広島県',founded:'',email:'',website:'',sns:''},
+    // ---- 岡山県 ----
+    {name:'ライフデザイン・カバヤ',pref:'岡山県',area:'岡山県・広島県（大手）',founded:'',email:'',website:'',sns:''},
+    {name:'ひのき住宅',pref:'岡山県',area:'岡山県',founded:'',email:'',website:'',sns:''},
+    {name:'和建設',pref:'岡山県',area:'岡山県',founded:'',email:'',website:'',sns:''},
+    {name:'ヘルシーホーム',pref:'岡山県',area:'岡山県',founded:'',email:'',website:'',sns:''},
+    {name:'マツミ住宅',pref:'岡山県',area:'岡山県',founded:'',email:'',website:'',sns:''},
+    {name:'タカ建築',pref:'岡山県',area:'岡山県',founded:'',email:'',website:'',sns:''},
+    {name:'コムハウジング',pref:'岡山県',area:'岡山県',founded:'',email:'',website:'',sns:''},
+    {name:'ベル・ホーム',pref:'岡山県',area:'岡山県',founded:'',email:'',website:'',sns:''},
+    // ---- 山口県 ----
+    {name:'株式会社タナカホームズ',pref:'山口県',area:'山口県（広島支店あり）',founded:'2004年4月23日',email:'hiroshima@tanaken.co',website:'https://www.tanaken.co.jp/',sns:'Instagram / YouTube / LINE'},
+    {name:'忠建',pref:'山口県',area:'山口県山口市',founded:'',email:'',website:'',sns:''},
+    {name:'松原建築',pref:'山口県',area:'山口県',founded:'',email:'',website:'',sns:''},
+    {name:'平戸建設',pref:'山口県',area:'山口県',founded:'',email:'',website:'',sns:'',memo:'創業96年の老舗工務店（家づくり学校より）'},
+    {name:'原工務店',pref:'山口県',area:'山口県',founded:'',email:'',website:'',sns:''},
+    {name:'ヒロノハウジング',pref:'山口県',area:'山口県',founded:'',email:'',website:'',sns:''},
+    {name:'さくらホーム',pref:'山口県',area:'山口県',founded:'',email:'',website:'',sns:''},
+    {name:'朝日住宅',pref:'山口県',area:'山口県',founded:'',email:'',website:'',sns:''},
+    // ---- 島根県 ----
+    {name:'中央建設',pref:'島根県',area:'島根県出雲市',founded:'',email:'',website:'',sns:''},
+    {name:'井原建設',pref:'島根県',area:'島根県松江市',founded:'',email:'',website:'',sns:''},
+    {name:'大国建築',pref:'島根県',area:'島根県出雲市',founded:'',email:'',website:'',sns:''},
+    {name:'大倉ホーム',pref:'島根県',area:'島根県出雲市',founded:'',email:'',website:'',sns:''},
+    {name:'トップライト',pref:'島根県',area:'島根県浜田市',founded:'',email:'',website:'',sns:''},
+    {name:'西日本ホーム',pref:'島根県',area:'島根県松江市',founded:'',email:'',website:'',sns:''},
+    {name:'ひらぎの',pref:'島根県',area:'島根県松江市',founded:'',email:'',website:'',sns:''},
+    // ---- 鳥取県 ----
+    {name:'みやけ工務店',pref:'鳥取県',area:'鳥取県鳥取市',founded:'1982年',email:'',website:'',sns:'',memo:'注文住宅ブランド「ハピネスホーム」'},
+    {name:'山本工務店',pref:'鳥取県',area:'鳥取県鳥取市用瀬町',founded:'明治24年（1891年）',email:'',website:'',sns:'',memo:'三代続く老舗・自然素材'},
+    {name:'興洋工務店',pref:'鳥取県',area:'鳥取県',founded:'1965年',email:'',website:'',sns:'',memo:'地域密着・ZEH対応'},
+    {name:'アート建工',pref:'鳥取県',area:'鳥取県米子市',founded:'',email:'',website:'',sns:''},
+    {name:'島津組',pref:'鳥取県',area:'鳥取県',founded:'',email:'',website:'',sns:''},
+    {name:'千種建築',pref:'鳥取県',area:'鳥取県米子市',founded:'',email:'',website:'',sns:''},
+    {name:'藤原建築工務店',pref:'鳥取県',area:'鳥取県伯耆町',founded:'',email:'',website:'',sns:''}
   ];
-  function buildSeed(){
-    return SEED_RAW.map(function(r,i){
-      return {id:'seed'+i,name:r[0],area:r[1],founded:r[2]||'',memo:r[3]||'',
-        status:'未接触',website:'',email:'',sns:'',person:'',contact:'',nextAction:'',nextDate:'',updatedAt:Date.now()-i};
-    });
+
+  function norm(s){
+    return (s||'')
+      .replace(/[\s　]/g,'')
+      .replace(/株式会社|有限会社|合同会社|合資会社|一般社団法人/g,'')
+      .replace(/[（(].*?[)）]/g,'')
+      .replace(/[／/｜|].*$/,'')   // 別名は先頭名で照合
+      .replace(/店$/,'')
+      .toLowerCase();
+  }
+  function makeRecord(s,i){
+    return {id:uid(),name:s.name,pref:s.pref||'',area:s.area||'',founded:s.founded||'',
+      email:s.email||'',website:s.website||'',sns:s.sns||'',memo:s.memo||'',
+      status:'未接触',person:'',contact:'',nextAction:'',nextDate:'',updatedAt:Date.now()-(i||0)};
+  }
+  function fillMaster(ex,s){
+    if(s.pref)ex.pref=s.pref;
+    if(s.area)ex.area=s.area;
+    if(s.founded)ex.founded=s.founded;
+    if(s.email)ex.email=s.email;
+    if(s.website)ex.website=s.website;
+    if(s.sns)ex.sns=s.sns;
+    if(s.memo&&!ex.memo)ex.memo=s.memo;
   }
 
   function canLS(){try{localStorage.setItem('__t','1');localStorage.removeItem('__t');return true;}catch(e){return false;}}
@@ -225,11 +362,34 @@
   function save(){if(LS){try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){}}else{mem=data;}}
   function loadT(){var t;if(LS){try{t=JSON.parse(localStorage.getItem(TKEY));}catch(e){}}else{t=memT;}return Object.assign({},DEFAULT_TMPL,t||{});}
   function saveTpl(t){if(LS){try{localStorage.setItem(TKEY,JSON.stringify(t));}catch(e){}}else{memT=t;}}
-  function maybeSeed(){
-    if(data.length>0)return;
-    if(LS&&localStorage.getItem(SEEDKEY))return;
-    data=buildSeed();save();
-    if(LS)localStorage.setItem(SEEDKEY,'1');
+  function getSeedV(){if(LS){return Number(localStorage.getItem(SEEDVKEY)||0);}return memSeedV;}
+  function setSeedV(v){if(LS){try{localStorage.setItem(SEEDVKEY,String(v));}catch(e){}}else{memSeedV=v;}}
+
+  // 既存データの進捗（ステータス・メモ・予定）は保持し、会社情報のみ追加・上書き
+  function ensureSeed(){
+    if(getSeedV()>=SEED_VERSION)return;
+    if(data.length===0){
+      data=SEED.map(function(s,i){return makeRecord(s,i);});
+    }else{
+      var idx={};data.forEach(function(r){idx[norm(r.name)]=r;});
+      SEED.forEach(function(s){
+        var ex=idx[norm(s.name)];
+        if(ex){fillMaster(ex,s);}
+        else{var rec=makeRecord(s);data.push(rec);idx[norm(s.name)]=rec;}
+      });
+    }
+    // 既存レコードに pref が無ければ推定
+    data.forEach(function(r){if(!r.pref)r.pref=guessPref(r.area);});
+    save();setSeedV(SEED_VERSION);
+  }
+  function guessPref(area){
+    area=area||'';
+    if(area.indexOf('広島')>-1)return '広島県';
+    if(area.indexOf('岡山')>-1)return '岡山県';
+    if(area.indexOf('山口')>-1)return '山口県';
+    if(area.indexOf('島根')>-1)return '島根県';
+    if(area.indexOf('鳥取')>-1)return '鳥取県';
+    return 'その他';
   }
 
   function uid(){return 'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
@@ -237,56 +397,143 @@
   function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
   function escAttr(s){return esc(s).replace(/"/g,'&quot;');}
   function fmtDate(iso){if(!iso)return'';var p=iso.split('-');if(p.length!==3)return iso;return Number(p[1])+'/'+Number(p[2]);}
+  function isDone(r){return r.status!=='未接触';}
+  function prefOf(r){return r.pref||guessPref(r.area);}
 
-  function counts(){var c={all:data.length};STATUSES.forEach(function(s){c[s]=0;});data.forEach(function(r){if(c[r.status]!=null)c[r.status]++;});return c;}
-  function renderFilters(){var c=counts();var items=[['all','すべて',c.all]].concat(STATUSES.map(function(s){return [s,s,c[s]];}));document.getElementById('filters').innerHTML=items.map(function(it){var on=activeFilter===it[0]?' on':'';return '<span class="fchip'+on+'" onclick="window.__setFilter(\''+it[0]+'\')">'+esc(it[1])+'<span class="ct">'+it[2]+'</span></span>';}).join('');}
-  window.__setFilter=function(f){activeFilter=f;render();};
-
-  function render(){
-    renderFilters();
-    var q=document.getElementById('search').value.trim().toLowerCase();
-    var sort=document.getElementById('sort').value;
-    var rows=data.slice();
-    if(activeFilter!=='all')rows=rows.filter(function(r){return r.status===activeFilter;});
-    if(q)rows=rows.filter(function(r){return ((r.name||'')+' '+(r.area||'')+' '+(r.memo||'')+' '+(r.person||'')).toLowerCase().indexOf(q)>-1;});
-    rows.sort(function(a,b){
-      if(sort==='name')return (a.name||'').localeCompare(b.name||'','ja');
-      if(sort==='area')return (a.area||'').localeCompare(b.area||'','ja');
-      if(sort==='updated')return (b.updatedAt||0)-(a.updatedAt||0);
-      var ad=a.nextDate||'9999-12-31',bd=b.nextDate||'9999-12-31';return ad<bd?-1:ad>bd?1:0;
-    });
-    var list=document.getElementById('list');
-    if(!rows.length){list.innerHTML='<div class="empty">'+(data.length?'この条件に合う会社はありません。':'まだ登録がありません。「＋ 会社を追加」から始めましょう。')+'</div>';return;}
-    var today=todayISO();
-    list.innerHTML=rows.map(function(r){
-      var dateHTML='';
-      if(r.nextDate){var cls='';if(r.status!=='受注'&&r.status!=='失注'){if(r.nextDate<today)cls=' warn';else if(r.nextDate===today)cls=' today';}dateHTML='<span class="dt'+cls+'">'+fmtDate(r.nextDate)+(cls===' warn'?'・要対応':'')+'</span>';}
-      var meta=[];
-      if(r.founded)meta.push('<b>設立</b> '+esc(r.founded));
-      if(r.person)meta.push('<b>担当</b> '+esc(r.person));
-      if(r.email)meta.push('<b>メール</b> '+esc(r.email));
-      if(r.contact)meta.push('<b>TEL</b> '+esc(r.contact));
-      var links=[];
-      links.push(r.website?'<a href="'+escAttr(r.website)+'" target="_blank" rel="noopener">公式サイト ↗</a>':'<span class="miss">URL未登録</span>');
-      links.push(r.sns?(/^https?:/i.test(r.sns)?'<a href="'+escAttr(r.sns)+'" target="_blank" rel="noopener">SNS ↗</a>':'<span class="miss">SNS: '+esc(r.sns)+'</span>'):'<span class="miss">SNS未登録</span>');
-      links.push(r.email?'<span class="miss">メール登録済</span>':'<span class="miss">メール未登録</span>');
-      var gmailBtn=r.email?'<button class="btn pri sm" type="button" onclick="window.__gmail(\''+r.id+'\')">Gmailで営業</button>':'<button class="btn sm" type="button" disabled title="メールアドレスを登録すると使えます">Gmailで営業</button>';
-      return '<div class="card" data-s="'+esc(r.status)+'"><div class="main">'+
-        '<div class="ctop"><span class="cname">'+esc(r.name)+'</span>'+(r.area?'<span class="carea">'+esc(r.area)+'</span>':'')+'<span class="badge" data-s="'+esc(r.status)+'">'+esc(r.status)+'</span></div>'+
-        (meta.length?'<div class="cmeta">'+meta.join('　／　')+'</div>':'')+
-        '<div class="clinks">'+links.join('')+'</div>'+
-        (r.nextAction||r.nextDate?'<div class="cnext">'+(r.nextAction?'<span>▶ '+esc(r.nextAction)+'</span>':'')+dateHTML+'</div>':'')+
-        (r.memo?'<div class="cmemo">'+esc(r.memo)+'</div>':'')+
-        '</div><div class="cact">'+gmailBtn+'<button class="btn sm" type="button" onclick="window.__edit(\''+r.id+'\')">編集</button></div></div>';
+  // 営業した/してない フィルター
+  function renderBiz(){
+    var todo=0,done=0;data.forEach(function(r){if(isDone(r))done++;else todo++;});
+    var items=[['all','すべて',data.length,''],['todo','未営業',todo,'todo'],['done','営業済み',done,'done']];
+    document.getElementById('bizfilter').innerHTML=items.map(function(it){
+      var on=activeBiz===it[0]?' on':'';
+      return '<span class="bchip '+it[3]+on+'" onclick="window.__setBiz(\''+it[0]+'\')">'+esc(it[1])+'<span class="ct">'+it[2]+'</span></span>';
     }).join('');
   }
+  // 県フィルター
+  function renderPref(){
+    var c={};data.forEach(function(r){var p=prefOf(r);c[p]=(c[p]||0)+1;});
+    var items=[['all','すべての県',data.length]];
+    PREF_ORDER.forEach(function(p){if(c[p])items.push([p,p,c[p]]);});
+    document.getElementById('filters').innerHTML=items.map(function(it){
+      var on=activePref===it[0]?' on':'';
+      return '<span class="fchip'+on+'" onclick="window.__setPref(\''+it[0]+'\')">'+esc(it[1])+'<span class="ct">'+it[2]+'</span></span>';
+    }).join('');
+  }
+  window.__setBiz=function(f){activeBiz=f;render();};
+  window.__setPref=function(f){activePref=f;render();};
+
+  function cardHTML(r){
+    var done=isDone(r);
+    var today=todayISO();
+    var dateHTML='';
+    if(r.nextDate){var cls='';if(r.status!=='受注'&&r.status!=='失注'){if(r.nextDate<today)cls=' warn';else if(r.nextDate===today)cls=' today';}dateHTML='<span class="dt'+cls+'">'+fmtDate(r.nextDate)+(cls===' warn'?'・要対応':'')+'</span>';}
+    var meta=[];
+    if(r.area)meta.push('<b>エリア</b> '+esc(r.area));
+    if(r.founded)meta.push('<b>設立</b> '+esc(r.founded));
+    if(r.person)meta.push('<b>担当</b> '+esc(r.person));
+    if(r.email)meta.push('<b>メール</b> '+esc(r.email));
+    if(r.contact)meta.push('<b>TEL</b> '+esc(r.contact));
+    var links=[];
+    links.push(r.website?'<a href="'+escAttr(r.website)+'" target="_blank" rel="noopener">公式サイト ↗</a>':'<span class="miss">URL未登録</span>');
+    links.push(r.sns?(/^https?:/i.test(r.sns)?'<a href="'+escAttr(r.sns)+'" target="_blank" rel="noopener">SNS ↗</a>':'<span class="miss">SNS: '+esc(r.sns)+'</span>'):'<span class="miss">SNS未登録</span>');
+    links.push(r.email?'<span class="miss">メール登録済</span>':'<span class="miss">メール未登録</span>');
+
+    // ワンクリック営業ボタン
+    var bizBtn = done
+      ? '<button class="btn sm ghost" type="button" onclick="window.__mark(\''+r.id+'\',false)">↩ 未営業に戻す</button>'
+      : '<button class="btn pri sm" type="button" onclick="window.__mark(\''+r.id+'\',true)">✓ 営業した</button>';
+    var statusSel='<select class="selstatus" onchange="window.__setStatus(\''+r.id+'\',this.value)">'+
+      STATUSES.map(function(s){return '<option'+(s===r.status?' selected':'')+'>'+s+'</option>';}).join('')+'</select>';
+    var gmailBtn=r.email?'<button class="btn pri sm" type="button" onclick="window.__gmail(\''+r.id+'\')">Gmailで営業</button>':'<button class="btn sm" type="button" disabled title="メールアドレスを登録すると使えます">Gmailで営業</button>';
+
+    return '<div class="card '+(done?'done':'todo')+'"><div class="main">'+
+      '<div class="ctop"><span class="cname">'+esc(r.name)+'</span>'+
+        '<span class="biztag '+(done?'done':'todo')+'">'+(done?'営業済み':'未営業')+'</span>'+
+        '<span class="badge" data-s="'+esc(r.status)+'">'+esc(r.status)+'</span></div>'+
+      (meta.length?'<div class="cmeta">'+meta.join('　／　')+'</div>':'')+
+      '<div class="clinks">'+links.join('')+'</div>'+
+      (r.nextAction||r.nextDate?'<div class="cnext">'+(r.nextAction?'<span>▶ '+esc(r.nextAction)+'</span>':'')+dateHTML+'</div>':'')+
+      (r.memo?'<div class="cmemo">'+esc(r.memo)+'</div>':'')+
+      '</div><div class="cact">'+bizBtn+statusSel+
+        '<div class="row">'+gmailBtn+'<button class="btn sm" type="button" onclick="window.__edit(\''+r.id+'\')">編集</button></div>'+
+      '</div></div>';
+  }
+
+  function render(){
+    renderBiz();renderPref();
+    var q=document.getElementById('search').value.trim().toLowerCase();
+    var sf=document.getElementById('statusFilter').value;
+    var sort=document.getElementById('sort').value;
+    var rows=data.slice();
+    if(activeBiz==='todo')rows=rows.filter(function(r){return !isDone(r);});
+    else if(activeBiz==='done')rows=rows.filter(isDone);
+    if(activePref!=='all')rows=rows.filter(function(r){return prefOf(r)===activePref;});
+    if(sf!=='all')rows=rows.filter(function(r){return r.status===sf;});
+    if(q)rows=rows.filter(function(r){return ((r.name||'')+' '+(r.area||'')+' '+(r.memo||'')+' '+(r.person||'')+' '+(r.email||'')).toLowerCase().indexOf(q)>-1;});
+
+    var statusRank={'未接触':5,'アプローチ中':4,'商談中':3,'保留':2,'受注':1,'失注':6};
+    rows.sort(function(a,b){
+      if(sort==='name')return (a.name||'').localeCompare(b.name||'','ja');
+      if(sort==='updated')return (b.updatedAt||0)-(a.updatedAt||0);
+      if(sort==='status')return (statusRank[a.status]||9)-(statusRank[b.status]||9);
+      var ad=a.nextDate||'9999-12-31',bd=b.nextDate||'9999-12-31';return ad<bd?-1:ad>bd?1:0;
+    });
+
+    var board=document.getElementById('board');
+    if(!rows.length){board.innerHTML='<div class="empty">'+(data.length?'この条件に合う会社はありません。':'まだ登録がありません。上の入力欄から追加できます。')+'</div>';return;}
+
+    // 県ごとにグループ化
+    var groups={};rows.forEach(function(r){var p=prefOf(r);(groups[p]=groups[p]||[]).push(r);});
+    var order=PREF_ORDER.filter(function(p){return groups[p];});
+    Object.keys(groups).forEach(function(p){if(order.indexOf(p)<0)order.push(p);});
+
+    board.innerHTML=order.map(function(p){
+      var arr=groups[p];
+      var doneN=arr.filter(isDone).length, total=arr.length;
+      var pct=total?Math.round(doneN/total*100):0;
+      var head='<div class="grp-head"><div class="grp-name">'+esc(p)+'</div>'+
+        '<div class="grp-stat">営業済み <b>'+doneN+'</b> / 全 '+total+' 社</div>'+
+        '<div class="grp-bar"><i style="width:'+pct+'%"></i></div></div>';
+      var list='<div class="list">'+arr.map(cardHTML).join('')+'</div>';
+      return '<div class="grp">'+head+list+'</div>';
+    }).join('');
+  }
+
+  // ワンクリック：営業した/未営業
+  window.__mark=function(id,done){
+    var r=data.find(function(x){return x.id===id;});if(!r)return;
+    if(done){if(r.status==='未接触')r.status='アプローチ中';}
+    else{
+      if(r.status!=='未接触'){
+        if(r.status!=='アプローチ中'&&!confirm('ステータス「'+r.status+'」を未営業（未接触）に戻します。よろしいですか？'))return;
+        r.status='未接触';
+      }
+    }
+    r.updatedAt=Date.now();save();render();
+  };
+  window.__setStatus=function(id,val){var r=data.find(function(x){return x.id===id;});if(!r)return;r.status=val;r.updatedAt=Date.now();save();render();};
 
   function fill(str,rec,t){return (str||'').replace(/\{会社名\}/g,rec.name||'').replace(/\{担当者\}/g,rec.person||'ご担当者様').replace(/\{自社名\}/g,t.from||'');}
   window.__gmail=function(id){var r=data.find(function(x){return x.id===id;});if(!r)return;if(!r.email){alert('メールアドレスが未登録です。「編集」から追加してください。');return;}var t=loadT();var url='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(r.email)+'&su='+encodeURIComponent(fill(t.subject,r,t))+'&body='+encodeURIComponent(fill(t.body,r,t));window.open(url,'_blank','noopener');if(r.status==='未接触'){r.status='アプローチ中';r.updatedAt=Date.now();save();render();}};
 
+  // 直接追加（モーダル不要）
+  window.quickAdd=function(){
+    var nameEl=document.getElementById('qa_name'),emailEl=document.getElementById('qa_email');
+    var name=nameEl.value.trim();
+    if(!name){alert('会社名を入力してください。');nameEl.focus();return;}
+    var pref=document.getElementById('qa_pref').value;
+    var rec={id:uid(),name:name,pref:pref,area:pref,founded:'',website:'',email:emailEl.value.trim(),sns:'',person:'',contact:'',
+      status:'未接触',nextAction:'',nextDate:'',memo:'',updatedAt:Date.now()};
+    data.push(rec);save();
+    nameEl.value='';emailEl.value='';
+    activePref='all';activeBiz='all';
+    render();nameEl.focus();
+  };
+
   function openModal(rec){
     var g=function(id){return document.getElementById(id);};
     g('m_id').value=rec?rec.id:'';g('m_name').value=rec?rec.name||'':'';g('m_area').value=rec?rec.area||'':'';
+    g('m_pref').value=rec?(rec.pref||guessPref(rec.area)):'広島県';
     g('m_status').value=rec?rec.status||'未接触':'未接触';g('m_founded').value=rec?rec.founded||'':'';g('m_website').value=rec?rec.website||'':'';
     g('m_email').value=rec?rec.email||'':'';g('m_sns').value=rec?rec.sns||'':'';g('m_person').value=rec?rec.person||'':'';
     g('m_contact').value=rec?rec.contact||'':'';g('m_action').value=rec?rec.nextAction||'':'';g('m_date').value=rec?rec.nextDate||'':'';g('m_memo').value=rec?rec.memo||'':'';
@@ -300,7 +547,7 @@
     var g=function(id){return document.getElementById(id).value.trim();};
     var name=g('m_name');if(!name){alert('会社名を入力してください。');document.getElementById('m_name').focus();return;}
     var id=document.getElementById('m_id').value;
-    var rec={id:id||uid(),name:name,area:g('m_area'),status:document.getElementById('m_status').value,founded:g('m_founded'),website:g('m_website'),
+    var rec={id:id||uid(),name:name,pref:document.getElementById('m_pref').value,area:g('m_area'),status:document.getElementById('m_status').value,founded:g('m_founded'),website:g('m_website'),
       email:g('m_email'),sns:g('m_sns'),person:g('m_person'),contact:g('m_contact'),nextAction:g('m_action'),nextDate:document.getElementById('m_date').value,memo:g('m_memo'),updatedAt:Date.now()};
     if(id){var i=data.findIndex(function(x){return x.id===id;});if(i>-1)data[i]=rec;}else{data.push(rec);}
     save();window.closeModal();render();
@@ -314,14 +561,14 @@
 
   function download(fn,text,type){var b=new Blob([text],{type:type||'text/plain;charset=utf-8'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},100);}
   window.exportJSON=function(){download('営業管理_バックアップ_'+todayISO()+'.json',JSON.stringify({data:data,tmpl:loadT()},null,2),'application/json');};
-  window.importJSON=function(ev){var f=ev.target.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){try{var o=JSON.parse(rd.result);var arr=Array.isArray(o)?o:o.data;if(!Array.isArray(arr))throw 0;if(!confirm('バックアップを読み込みます。現在のデータは置き換えられます。よろしいですか？')){ev.target.value='';return;}data=arr;save();if(o&&o.tmpl)saveTpl(o.tmpl);render();alert('復元しました（'+data.length+'件）。');}catch(e){alert('ファイルを読み込めませんでした。');}ev.target.value='';};rd.readAsText(f);};
-  window.exportCSV=function(){var head=['会社名','エリア','設立日','URL','メール','SNS','ステータス','担当者','連絡先','次のアクション','次回予定日','メモ'];function q(s){s=(s==null?'':String(s));return '"'+s.replace(/"/g,'""')+'"';}var lines=[head.map(q).join(',')];data.forEach(function(r){lines.push([r.name,r.area,r.founded,r.website,r.email,r.sns,r.status,r.person,r.contact,r.nextAction,r.nextDate,r.memo].map(q).join(','));});download('営業管理_'+todayISO()+'.csv','\ufeff'+lines.join('\r\n'),'text/csv;charset=utf-8');};
+  window.importJSON=function(ev){var f=ev.target.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){try{var o=JSON.parse(rd.result);var arr=Array.isArray(o)?o:o.data;if(!Array.isArray(arr))throw 0;if(!confirm('バックアップを読み込みます。現在のデータは置き換えられます。よろしいですか？')){ev.target.value='';return;}data=arr;data.forEach(function(r){if(!r.pref)r.pref=guessPref(r.area);});save();if(o&&o.tmpl)saveTpl(o.tmpl);render();alert('復元しました（'+data.length+'件）。');}catch(e){alert('ファイルを読み込めませんでした。');}ev.target.value='';};rd.readAsText(f);};
+  window.exportCSV=function(){var head=['会社名','都道府県','エリア','設立日','URL','メール','SNS','営業状況','ステータス','担当者','連絡先','次のアクション','次回予定日','メモ'];function q(s){s=(s==null?'':String(s));return '"'+s.replace(/"/g,'""')+'"';}var lines=[head.map(q).join(',')];data.forEach(function(r){lines.push([r.name,prefOf(r),r.area,r.founded,r.website,r.email,r.sns,isDone(r)?'営業済み':'未営業',r.status,r.person,r.contact,r.nextAction,r.nextDate,r.memo].map(q).join(','));});download('営業管理_'+todayISO()+'.csv','\ufeff'+lines.join('\r\n'),'text/csv;charset=utf-8');};
 
   document.getElementById('mask').addEventListener('click',function(e){if(e.target===this)window.closeModal();});
   document.getElementById('maskTmpl').addEventListener('click',function(e){if(e.target===this)window.closeTmpl();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){window.closeModal();window.closeTmpl();}});
 
-  load();maybeSeed();render();
+  load();ensureSeed();render();
   if(!LS){var n=document.querySelector('.savenote');n.innerHTML='⚠ この画面ではブラウザ保存が使えないため、変更は閉じると消えます。<strong>ファイルを保存して直接開く（またはGitHub Pages等で公開）と自動保存が有効</strong>になります。';n.style.color='var(--red)';}
 })();
 </script>
