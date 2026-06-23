@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI動画 ヒアリングシート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--ink:#182840;--gold:#FFC23D;--beige:#EBE4DA;--line:rgba(24,40,64,.16);--soft:#5a6a80;--paper:#F4F2EC}
+  html,body{background:var(--paper)}
+  body{font-family:"Helvetica Neue",Arial,"Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.6}
+
+  .app{max-width:880px;margin:0 auto;padding:28px 20px 80px}
+
+  /* ヘッダー */
+  .head{position:sticky;top:0;z-index:5;background:var(--paper);padding:14px 0 16px;border-bottom:1.5px solid var(--ink);margin-bottom:26px}
+  .head-row{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .eyebrow{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.14em;color:#C8901A;text-transform:uppercase}
+  h1{font-weight:900;font-size:clamp(22px,4vw,30px);letter-spacing:-.01em;margin-top:6px}
+  .sub{font-size:12.5px;color:var(--soft);margin-top:6px}
+  .tools{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{font-family:inherit;font-weight:900;font-size:14px;border:1.5px solid var(--ink);padding:11px 18px;cursor:pointer;background:#fff;color:var(--ink);transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.pri{background:var(--gold)}
+  .btn.pri:hover{box-shadow:4px 4px 0 var(--ink)}
+  .btn.ghost{background:transparent}
+
+  /* セクション */
+  .card{background:#fff;border:1.5px solid var(--ink);margin-bottom:16px}
+  .card-h{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1.5px solid var(--ink)}
+  .card-h .n{flex:none;width:26px;height:26px;background:var(--ink);color:var(--gold);display:grid;place-items:center;font-family:'Space Grotesk';font-weight:700;font-size:13px}
+  .card-h h2{font-weight:900;font-size:15.5px}
+  .card-h .opt{margin-left:auto;font-family:'Space Mono',monospace;font-size:10px;font-weight:700;color:var(--soft)}
+  .card-b{padding:18px}
+
+  .field{margin-bottom:14px}
+  .field:last-child{margin-bottom:0}
+  .field>label{display:block;font-weight:700;font-size:13px;margin-bottom:6px}
+  .ipt{width:100%;font-family:inherit;font-size:14px;color:var(--ink);border:1.5px solid var(--line);background:#fff;padding:10px 12px}
+  .ipt:focus{outline:none;border-color:var(--ink)}
+  textarea.ipt{resize:vertical;min-height:90px;line-height:1.8}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+  /* チップ（選択） */
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{display:inline-flex;position:relative}
+  .chip input{position:absolute;opacity:0;width:0;height:0}
+  .chip span{display:inline-block;border:1.5px solid var(--ink);background:#fff;padding:9px 14px;font-weight:700;font-size:13px;cursor:pointer;user-select:none;transition:background .15s ease}
+  .chip span::before{content:"＋";font-family:'Space Mono',monospace;margin-right:7px;color:var(--soft)}
+  .chip input:checked+span{background:var(--gold)}
+  .chip input:checked+span::before{content:"✓";color:var(--ink)}
+  .chip input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+
+  .hint{font-size:11.5px;color:var(--soft);margin-top:12px;font-family:'Space Mono',monospace;line-height:1.7}
+
+  @media (max-width:560px){ .grid2{grid-template-columns:1fr} .app{padding:20px 14px 70px} }
+
+  /* ============ 印刷（PDF）専用シート ============ */
+  #sheet{display:none}
+  @media print{
+    @page{size:A4;margin:14mm}
+    html,body{background:#fff}
+    .app{display:none !important}
+    #sheet{display:block !important}
+  }
+  .sheet{color:#182840;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif}
+  .sheet .s-head{border-bottom:2px solid #182840;padding-bottom:10px;margin-bottom:14px}
+  .sheet .s-eye{font-size:11px;letter-spacing:.12em;color:#8a6a14;font-weight:700}
+  .sheet .s-title{font-size:22px;font-weight:900;margin-top:4px}
+  .sheet .s-meta{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:10px;font-size:12.5px}
+  .sheet .s-meta b{font-weight:700}
+  .sheet .grp{border:1px solid #182840;margin-top:12px;break-inside:avoid}
+  .sheet .grp-h{background:#182840;color:#fff;padding:6px 11px;font-weight:700;font-size:12.5px}
+  .sheet .grp-b{padding:9px 12px;font-size:13px;line-height:1.75}
+  .sheet .tag{display:inline-block;border:1px solid #182840;padding:2px 9px;margin:3px 5px 3px 0;font-size:12px}
+  .sheet .tag.on{background:#FFC23D}
+  .sheet .free{white-space:pre-wrap;font-size:13px;line-height:1.85}
+  .sheet .muted{color:#9aa3b0;font-size:12.5px}
+  .sheet .s-foot{margin-top:16px;font-size:10.5px;color:#7a8290;line-height:1.7}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <div class="head">
+    <div class="head-row">
+      <div>
+        <div class="eyebrow">Hearing Sheet</div>
+        <h1>AI動画 ヒアリングシート</h1>
+        <div class="sub">相談・ヒアリングの内容を選んで記録し、最後にPDFで保存できます。</div>
+      </div>
+      <div class="tools">
+        <button class="btn ghost" type="button" onclick="clearAll()">入力をクリア</button>
+        <button class="btn pri" type="button" onclick="downloadPDF()">PDFでダウンロード</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1 基本情報 -->
+  <div class="card">
+    <div class="card-h"><span class="n">1</span><h2>基本情報</h2></div>
+    <div class="card-b">
+      <div class="grid2">
+        <div class="field"><label>ヒアリング日</label><input id="f_date" class="ipt" type="date"></div>
+        <div class="field"><label>会社名</label><input id="f_company" class="ipt" type="text" placeholder="例）株式会社○○ホーム"></div>
+        <div class="field"><label>ご担当者名</label><input id="f_person" class="ipt" type="text" placeholder="例）山田 太郎 様"></div>
+        <div class="field"><label>連絡先（電話 / メール）</label><input id="f_contact" class="ipt" type="text" placeholder="任意"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2 目的 -->
+  <div class="card">
+    <div class="card-h"><span class="n">2</span><h2>動画の目的</h2><span class="opt">複数選択可</span></div>
+    <div class="card-b">
+      <div class="chips" data-group="purpose">
+        <label class="chip"><input type="checkbox" name="purpose" value="会社案内"><span>会社案内</span></label>
+        <label class="chip"><input type="checkbox" name="purpose" value="施工例紹介"><span>施工例紹介</span></label>
+        <label class="chip"><input type="checkbox" name="purpose" value="性能・保証説明"><span>性能・保証説明</span></label>
+        <label class="chip"><input type="checkbox" name="purpose" value="見学会・イベント告知"><span>見学会・イベント告知</span></label>
+        <label class="chip"><input type="checkbox" name="purpose" value="完成シミュレーション"><span>完成シミュレーション</span></label>
+        <label class="chip"><input type="checkbox" name="purpose" value="採用・リクルート"><span>採用・リクルート</span></label>
+        <label class="chip"><input type="checkbox" name="purpose" value="ブランディング"><span>ブランディング</span></label>
+      </div>
+      <div class="field" style="margin-top:14px"><label>その他・補足</label><input id="f_purpose_other" class="ipt" type="text" placeholder="目的についてのメモ（任意）"></div>
+    </div>
+  </div>
+
+  <!-- 3 テイスト -->
+  <div class="card">
+    <div class="card-h"><span class="n">3</span><h2>動画のテイスト</h2><span class="opt">いずれか</span></div>
+    <div class="card-b">
+      <div class="chips" data-group="style">
+        <label class="chip"><input type="radio" name="vstyle" value="実写風"><span>実写風</span></label>
+        <label class="chip"><input type="radio" name="vstyle" value="アニメ風"><span>アニメ風</span></label>
+        <label class="chip"><input type="radio" name="vstyle" value="ロゴ活用"><span>ロゴ活用</span></label>
+        <label class="chip"><input type="radio" name="vstyle" value="物の擬人化"><span>物の擬人化</span></label>
+        <label class="chip"><input type="radio" name="vstyle" value="マスコット活用"><span>マスコット活用</span></label>
+        <label class="chip"><input type="radio" name="vstyle" value="おまかせ"><span>おまかせ</span></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4 配信先 -->
+  <div class="card">
+    <div class="card-h"><span class="n">4</span><h2>配信先・用途</h2><span class="opt">複数選択可</span></div>
+    <div class="card-b">
+      <div class="chips" data-group="channel">
+        <label class="chip"><input type="checkbox" name="channel" value="Instagram"><span>Instagram</span></label>
+        <label class="chip"><input type="checkbox" name="channel" value="TikTok"><span>TikTok</span></label>
+        <label class="chip"><input type="checkbox" name="channel" value="YouTube"><span>YouTube</span></label>
+        <label class="chip"><input type="checkbox" name="channel" value="自社HP"><span>自社HP</span></label>
+        <label class="chip"><input type="checkbox" name="channel" value="展示場・店頭"><span>展示場・店頭</span></label>
+        <label class="chip"><input type="checkbox" name="channel" value="広告運用"><span>広告運用</span></label>
+        <label class="chip"><input type="checkbox" name="channel" value="その他"><span>その他</span></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5 尺・プラン -->
+  <div class="card">
+    <div class="card-h"><span class="n">5</span><h2>尺・プラン</h2><span class="opt">いずれか</span></div>
+    <div class="card-b">
+      <div class="chips" data-group="plan">
+        <label class="chip"><input type="radio" name="plan" value="ショート（〜15秒 / ¥30,000）"><span>ショート 〜15秒</span></label>
+        <label class="chip"><input type="radio" name="plan" value="スタンダード（〜30秒 / ¥50,000）"><span>スタンダード 〜30秒</span></label>
+        <label class="chip"><input type="radio" name="plan" value="ロング（〜60秒 / ¥90,000）"><span>ロング 〜60秒</span></label>
+        <label class="chip"><input type="radio" name="plan" value="それ以上（60秒〜 / 要相談）"><span>60秒〜（要相談）</span></label>
+      </div>
+      <div class="hint">※ 税抜。構成・台本・投稿文・縦型(9:16)対応・修正1回込み。オプションの有無にかかわらず料金は一律。</div>
+    </div>
+  </div>
+
+  <!-- 6 素材 -->
+  <div class="card">
+    <div class="card-h"><span class="n">6</span><h2>ご提供いただける素材</h2><span class="opt">複数選択可</span></div>
+    <div class="card-b">
+      <div class="chips" data-group="materials">
+        <label class="chip"><input type="checkbox" name="materials" value="ロゴ"><span>ロゴ</span></label>
+        <label class="chip"><input type="checkbox" name="materials" value="写真"><span>写真</span></label>
+        <label class="chip"><input type="checkbox" name="materials" value="図面・パース"><span>図面・パース</span></label>
+        <label class="chip"><input type="checkbox" name="materials" value="既存動画"><span>既存動画</span></label>
+        <label class="chip"><input type="checkbox" name="materials" value="原稿・台本"><span>原稿・台本</span></label>
+        <label class="chip"><input type="checkbox" name="materials" value="BGM指定"><span>BGM指定</span></label>
+        <label class="chip"><input type="checkbox" name="materials" value="まだ無い（相談したい）"><span>まだ無い（相談したい）</span></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7 オプション -->
+  <div class="card">
+    <div class="card-h"><span class="n">7</span><h2>制作オプション（対応範囲）</h2><span class="opt">複数選択可</span></div>
+    <div class="card-b">
+      <div class="chips" data-group="options">
+        <label class="chip"><input type="checkbox" name="options" value="動画の構成案"><span>動画の構成案</span></label>
+        <label class="chip"><input type="checkbox" name="options" value="動画編集"><span>動画編集</span></label>
+        <label class="chip"><input type="checkbox" name="options" value="テロップ追加"><span>テロップ追加</span></label>
+        <label class="chip"><input type="checkbox" name="options" value="ナレーション追加"><span>ナレーション追加</span></label>
+        <label class="chip"><input type="checkbox" name="options" value="BGM追加"><span>BGM追加</span></label>
+        <label class="chip"><input type="checkbox" name="options" value="キャラデザイン作成"><span>キャラデザイン作成</span></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8 納期・予算 -->
+  <div class="card">
+    <div class="card-h"><span class="n">8</span><h2>納期・ご予算</h2></div>
+    <div class="card-b">
+      <div class="grid2">
+        <div class="field"><label>希望納期</label><input id="f_deadline" class="ipt" type="text" placeholder="例）○月○日まで / 最短希望 など"></div>
+        <div class="field"><label>ご予算感</label><input id="f_budget" class="ipt" type="text" placeholder="例）1本○円 / 月○本 など"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9 メモ -->
+  <div class="card">
+    <div class="card-h"><span class="n">9</span><h2>ヒアリングメモ（自由記述）</h2></div>
+    <div class="card-b">
+      <div class="field"><textarea id="f_memo" class="ipt" placeholder="お客様の課題・要望・参考にしたい動画・トーン・NG事項 など"></textarea></div>
+    </div>
+  </div>
+
+  <!-- 10 次回アクション -->
+  <div class="card">
+    <div class="card-h"><span class="n">10</span><h2>次回アクション・宿題</h2></div>
+    <div class="card-b">
+      <div class="field"><textarea id="f_next" class="ipt" placeholder="例）見積り送付 / 素材ご提出のお願い / 再連絡日 など"></textarea></div>
+    </div>
+  </div>
+
+  <p class="hint">PDF保存：「PDFでダウンロード」を押すと印刷ダイアログが開きます。送信先（プリンター）で<strong>「PDFに保存」</strong>を選ぶと、PDFファイルとして保存できます。</p>
+
+</div>
+
+<!-- 印刷／PDF用シート（画面では非表示・印刷時のみ表示） -->
+<div id="sheet"><div class="sheet" id="sheetBody"></div></div>
+
+<script>
+(function(){
+  // 今日の日付を初期値に
+  var d=new Date();
+  var iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  document.getElementById('f_date').value=iso;
+})();
+
+function val(id){var e=document.getElementById(id);return e?e.value.trim():'';}
+function checks(name){return Array.prototype.slice.call(document.querySelectorAll('input[name="'+name+'"]:checked')).map(function(i){return i.value;});}
+function radioVal(name){var e=document.querySelector('input[name="'+name+'"]:checked');return e?e.value:'';}
+function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+function allChipValues(group){
+  return Array.prototype.slice.call(document.querySelectorAll('.chips[data-group="'+group+'"] input')).map(function(i){return i.value;});
+}
+function tagsHTML(group,name,multi){
+  var all=allChipValues(group);
+  var sel=multi?checks(name):(radioVal(name)?[radioVal(name)]:[]);
+  if(!all.length) return '';
+  return all.map(function(v){
+    var on=sel.indexOf(v)>-1;
+    return '<span class="tag'+(on?' on':'')+'">'+(on?'✓ ':'　')+esc(v)+'</span>';
+  }).join('');
+}
+function freeBlock(text){
+  text=(text||'').trim();
+  return text?'<div class="free">'+esc(text)+'</div>':'<div class="muted">（記入なし）</div>';
+}
+
+function fmtDate(iso){
+  if(!iso) return '—';
+  var p=iso.split('-'); if(p.length!==3) return iso;
+  return p[0]+'年'+Number(p[1])+'月'+Number(p[2])+'日';
+}
+
+function buildSheet(){
+  var company=val('f_company'), person=val('f_person'), contact=val('f_contact'), date=val('f_date');
+  var h='';
+  h+='<div class="s-head">';
+  h+='<div class="s-eye">MITSUMORI BANK / AI VIDEO — HEARING SHEET</div>';
+  h+='<div class="s-title">AI動画 ヒアリングシート</div>';
+  h+='<div class="s-meta">';
+  h+='<span><b>会社名：</b>'+(company?esc(company):'—')+'</span>';
+  h+='<span><b>ご担当：</b>'+(person?esc(person):'—')+'</span>';
+  h+='<span><b>連絡先：</b>'+(contact?esc(contact):'—')+'</span>';
+  h+='<span><b>ヒアリング日：</b>'+fmtDate(date)+'</span>';
+  h+='</div></div>';
+
+  function grp(title,inner){return '<div class="grp"><div class="grp-h">'+title+'</div><div class="grp-b">'+inner+'</div></div>';}
+
+  h+=grp('動画の目的', tagsHTML('purpose','purpose',true) + (val('f_purpose_other')?'<div class="free" style="margin-top:6px">補足：'+esc(val('f_purpose_other'))+'</div>':''));
+  h+=grp('動画のテイスト', tagsHTML('style','vstyle',false) || '<span class="muted">（未選択）</span>');
+  h+=grp('配信先・用途', tagsHTML('channel','channel',true));
+  h+=grp('尺・プラン', tagsHTML('plan','plan',false) || '<span class="muted">（未選択）</span>');
+  h+=grp('ご提供いただける素材', tagsHTML('materials','materials',true));
+  h+=grp('制作オプション（対応範囲）', tagsHTML('options','options',true));
+  h+=grp('納期・ご予算', '<b>希望納期：</b>'+(val('f_deadline')?esc(val('f_deadline')):'—')+'　／　<b>ご予算感：</b>'+(val('f_budget')?esc(val('f_budget')):'—'));
+  h+=grp('ヒアリングメモ', freeBlock(val('f_memo')));
+  h+=grp('次回アクション・宿題', freeBlock(val('f_next')));
+
+  h+='<div class="s-foot">※ 本シートはヒアリング内容の控えです。料金はオプションの有無にかかわらず動画の長さで決まります（税抜・修正1回込み）。最短3日納品（素材到着が起点）。</div>';
+
+  document.getElementById('sheetBody').innerHTML=h;
+}
+
+function downloadPDF(){
+  buildSheet();
+  var company=val('f_company')||'お客様';
+  var date=val('f_date')||'';
+  var prevTitle=document.title;
+  document.title='AI動画ヒアリングシート_'+company+(date?'_'+date:'');
+  window.print();
+  setTimeout(function(){document.title=prevTitle;},500);
+}
+
+function clearAll(){
+  if(!confirm('入力内容をすべてクリアします。よろしいですか？')) return;
+  document.querySelectorAll('.ipt').forEach(function(e){ if(e.id!=='f_date') e.value=''; });
+  document.querySelectorAll('.chip input').forEach(function(i){ i.checked=false; });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+window.addEventListener('afterprint',function(){ /* タイトルはdownloadPDF側で復帰 */ });
+</script>
+
+</body>
+</html>
